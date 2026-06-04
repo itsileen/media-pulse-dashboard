@@ -1,0 +1,273 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Media Pulse Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+body{
+background:linear-gradient(180deg,#111315,#1b1d20);
+color:#f3f4f6;
+padding:30px;
+}
+.wrapper{max-width:1300px;margin:auto}
+.header{
+display:flex;justify-content:space-between;align-items:center;
+padding:25px 30px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(14px);
+border:1px solid rgba(255,255,255,.08);
+border-radius:24px;
+margin-bottom:25px;
+}
+.header h1{font-size:34px}
+.small{color:#b3b3b3;font-size:14px}
+.status{
+padding:8px 14px;
+background:#26292d;
+border-radius:20px;
+}
+.grid{
+display:grid;
+grid-template-columns:380px 1fr;
+gap:22px;
+}
+.card{
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.08);
+border-radius:22px;
+padding:22px;
+backdrop-filter:blur(12px);
+}
+input,select,textarea{
+width:100%;
+margin-top:8px;
+margin-bottom:16px;
+background:#1d1f23;
+border:1px solid #3b3d42;
+color:white;
+padding:12px;
+border-radius:14px;
+}
+textarea{height:120px}
+.btns{display:flex;gap:10px}
+button{
+flex:1;
+padding:12px;
+border:none;
+border-radius:14px;
+font-weight:600;
+cursor:pointer;
+}
+.primary{
+background:white;
+color:black;
+}
+.secondary{
+background:#2d3136;
+color:white;
+}
+.cards{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:16px;
+margin-bottom:18px;
+}
+.metric{
+padding:18px;
+border-radius:18px;
+background:#181a1d;
+border:1px solid #31343a;
+}
+.metric h3{color:#a1a1aa;font-size:14px;margin-bottom:8px}
+.metric h2{font-size:30px}
+.green{color:#4ade80}
+.orange{color:#fbbf24}
+.sectiontitle{
+margin-bottom:14px;
+font-size:20px;
+}
+.barbg{
+height:12px;
+background:#2b2f34;
+border-radius:30px;
+margin:10px 0 18px;
+overflow:hidden;
+}
+.bar{
+height:100%;
+background:linear-gradient(90deg,#ffffff,#8b8b8b);
+}
+.twocol{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+margin-top:18px;
+}
+.tablebox{
+background:#181a1d;
+padding:15px;
+border-radius:16px;
+}
+ul{padding-left:18px}
+.badge{
+display:inline-block;
+padding:4px 10px;
+border-radius:20px;
+font-size:12px;
+font-weight:700;
+margin-right:8px;
+}
+.high{background:#ef4444}
+.med{background:#f59e0b}
+.low{background:#22c55e}
+.summary{
+margin-top:20px;
+padding:18px;
+background:#181a1d;
+border-radius:16px;
+line-height:1.6;
+color:#d4d4d8;
+}
+.copy{
+margin-top:18px;
+width:100%;
+background:#ffffff;
+color:#111;
+}
+.footer{
+text-align:center;
+margin-top:25px;
+color:#8b8b8b;
+font-size:13px;
+}
+@media(max-width:900px){
+.grid,.cards,.twocol{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<div class="header">
+<div>
+<h1>Media Pulse Dashboard</h1>
+<div class="small">AI-Powered Media Intelligence Platform</div>
+</div>
+<div class="status">● Online | openrouter/free</div>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="sectiontitle">Input Panel</div>
+
+<label>Topic / Brand</label>
+<input placeholder="Enter topic...">
+
+<label>Data Source</label>
+<select>
+<option>TikTok</option>
+<option>News</option>
+<option>Instagram</option>
+<option>Twitter/X</option>
+</select>
+
+<label>Media Data</label>
+<textarea placeholder="Paste media data or upload from Apify..."></textarea>
+
+<label>OpenRouter API Key</label>
+<input type="password" placeholder="sk-or-xxxxxxxx">
+
+<label>AI Model</label>
+<input value="openrouter/free">
+
+<div class="btns">
+<button class="primary">Analyze</button>
+<button class="secondary">Load Sample</button>
+</div>
+
+</div>
+
+<div>
+
+<div class="cards">
+<div class="metric">
+<h3>Sentiment</h3>
+<h2 class="green">Positive</h2>
+</div>
+
+<div class="metric">
+<h3>Risk Level</h3>
+<h2 class="orange">Medium</h2>
+</div>
+</div>
+
+<div class="card">
+<div class="sectiontitle">Key Insight</div>
+Public perception is generally positive, while customer service and delivery remain the most discussed concerns.
+
+<div class="sectiontitle" style="margin-top:25px;">Theme Frequency</div>
+
+Customer Service
+<div class="barbg"><div class="bar" style="width:88%"></div></div>
+
+Product Quality
+<div class="barbg"><div class="bar" style="width:70%"></div></div>
+
+Pricing
+<div class="barbg"><div class="bar" style="width:52%"></div></div>
+
+Delivery
+<div class="barbg"><div class="bar" style="width:36%"></div></div>
+
+<div class="twocol">
+
+<div class="tablebox">
+<b>Opportunities</b>
+<ul>
+<li>Community Campaign</li>
+<li>User Generated Content</li>
+<li>Brand Collaboration</li>
+</ul>
+</div>
+
+<div class="tablebox">
+<b>Audience Concerns</b>
+<ul>
+<li>Slow Response</li>
+<li>Delivery Delay</li>
+<li>Price Sensitivity</li>
+</ul>
+</div>
+
+</div>
+
+<div class="summary">
+<b>Recommended Actions</b><br><br>
+<span class="badge high">HIGH</span>Improve customer response time.<br><br>
+<span class="badge med">MEDIUM</span>Launch engagement campaign.<br><br>
+<span class="badge low">LOW</span>Optimize content scheduling.<br><br>
+
+<b>Executive Summary</b><br>
+AI analysis indicates favorable public sentiment with manageable reputational risk. The brand should leverage community engagement while proactively addressing operational concerns.
+</div>
+
+<button class="copy">Copy Report</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="footer">
+Media Pulse Dashboard • Media Intelligence Final Project
+</div>
+
+</div>
+</body>
+</html>
